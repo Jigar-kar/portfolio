@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Button from "../../../components/Button.vue";
-import Banner from "../../../components/Banner.vue";
-import { preloaderVisible } from "../../../composables/usePreloader";
+
+
 import { t } from "../../../i18n/utils/translate";
 
 const RESUME_URL = "https://raw.githubusercontent.com/Jigar-kar/resume/main/Jigar-kar_Resume.pdf";
@@ -30,8 +30,9 @@ async function downloadResume() {
     <div class="hero-content grid">
       <div class="hero-content-inner" id="hero-content-inner">
         <div class="hero-content-copys">
+          <p class="hero-role">{{ t("job-title") }}</p>
           <h1 class="hero-title">Kar<br />Jigar</h1>
-          <Banner class="hero-banner" :copy="t('job-title')" v-if="!preloaderVisible" animated />
+          <p class="hero-stack">Flutter <span>·</span> Firebase <span>·</span> REST APIs</p>
           <button
             class="hero-content-button"
             @click="downloadResume"
@@ -120,7 +121,8 @@ async function downloadResume() {
 
   &-title {
     font-weight: 900;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
     font-size: var(--font-size-title-lg);
 
     @include mixins.landscape {
@@ -138,20 +140,19 @@ async function downloadResume() {
     }
   }
 
-  &-banner {
-    /* In-flow: keep the fun rotation but don't remove from layout */
-    position: relative;
-    z-index: 10;
-    transform: rotate(-5deg) translateX(-8px);
-    align-self: flex-start;
+  &-role {
+    font-weight: 700;
+    font-size: clamp(12px, 1vw, 16px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-left: 3px solid currentColor;
+    padding-left: 0.7em;
+  }
 
-    @include mixins.mq("sm") {
-      transform: rotate(-5deg) translateX(-12px);
-    }
-
-    @include mixins.mq("lg") {
-      transform: rotate(-5deg) translateX(-16px);
-    }
+  &-stack {
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 700;
+    span { padding-inline: 0.18em; }
   }
 }
 </style>
