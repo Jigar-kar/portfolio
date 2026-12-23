@@ -4,10 +4,10 @@ import { isTouch } from "../../utils/observer";
 import gsap from "gsap";
 import { scene } from "./scene";
 import { waypoints } from "../../animations/waypoints";
-import { sceneWeights, sceneWeightsInOut } from "../../animations/scenes";
+import { introCameraOffset, sceneWeights, sceneWeightsInOut } from "../../animations/scenes";
 import { sizes } from "../../utils/sizes";
 
-import { intro } from "../../animations/intro";
+
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const PARALLAX_INTENSITY = 0.65;
@@ -82,7 +82,7 @@ const tick = () => {
   if (isContact === false) {
     instance.position.copy(waypoints.position);
     if (!reducedMotion.matches) {
-      const entry = intro.cameraOffset.value * sceneWeights.hero;
+      const entry = introCameraOffset.value * sceneWeights.hero;
       instance.position.x += entry * 0.8;
       instance.position.z += entry * 1.6;
       // Arc sideways between the room and About, meeting both authored poses exactly.
