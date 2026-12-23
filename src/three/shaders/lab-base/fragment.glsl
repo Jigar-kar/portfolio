@@ -4,8 +4,8 @@ varying vec3 vPosition;
 uniform sampler2D uDiffuseMap;
 uniform float uProgress;
 
-#define COLOR_TOP vec3(0.,0.38,0.69)
-#define COLOR_CYAN vec3(0.27, 1.0, 1.0)
+#define COLOR_TOP vec3(0.025,0.36,0.24)
+#define COLOR_CYAN vec3(0.27, 1.0, 0.64)
 
 #define SHADOW_START -0.4
 #define SHADOW_END 0.
