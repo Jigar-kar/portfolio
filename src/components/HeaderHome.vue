@@ -124,6 +124,7 @@ onMounted(() => {
     position: relative;
     display: flex;
     padding: 3px;
+    box-shadow: 0 2px 12px rgb(25 37 42 / 12%);
     background-color: var(--color-beige-500);
     border-radius: 100px;
     color: var(--color-text-400);
@@ -143,7 +144,7 @@ onMounted(() => {
     left: 3px;
     height: calc(100% - 6px);
     width: 128px;
-    background: var(--color-orange-400);
+    background: #314953;
     border-radius: 100px;
     transition:
       transform 0.3s var(--ease-smooth),
@@ -172,7 +173,7 @@ onMounted(() => {
     font-size: var(--font-size-md);
     width: 128px;
     white-space: nowrap;
-    text-transform: uppercase;
+    padding-block: 0.45em;
 
     &-active {
       color: var(--color-white-400);
