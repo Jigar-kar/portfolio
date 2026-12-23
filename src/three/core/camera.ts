@@ -7,7 +7,10 @@ import { waypoints } from "../../animations/waypoints";
 import { sceneWeights, sceneWeightsInOut } from "../../animations/scenes";
 import { sizes } from "../../utils/sizes";
 
-const PARALLAX_INTENSITY = 1;
+import { intro } from "../../animations/intro";
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const PARALLAX_INTENSITY = 0.65;
 const PARALLAX_SPEED = 0.6;
 const contactPosition = {
   portrait: new Vector3(0, -8, 12),
@@ -44,13 +47,14 @@ const handleMouseMove = (event: MouseEvent) => {
 };
 
 const updateParallax = (object: Object3D) => {
-  const delta = gsap.ticker.deltaRatio();
-  const parallaxX = cursor.x * PARALLAX_INTENSITY;
-  const parallaxY = -cursor.y * PARALLAX_INTENSITY;
-  const byX = (parallaxX - object.position.x) * PARALLAX_SPEED * 0.1 * delta;
-  const byY = (parallaxY - object.position.y) * PARALLAX_SPEED * 0.1 * delta;
-  if (byX < 0.05 && byX > -0.05) object.position.x += byX;
-  if (byY < 0.05 && byY > -0.05) object.position.y += byY;
+  if (reducedMotion.matches) {
+    object.position.x = 0;
+    object.position.y = 0;
+    return;
+  }
+  const blend = 1 - Math.exp(-PARALLAX_SPEED * 0.1 * gsap.ticker.deltaRatio());
+  object.position.x += (cursor.x * PARALLAX_INTENSITY - object.position.x) * blend;
+  object.position.y += (-cursor.y * PARALLAX_INTENSITY - object.position.y) * blend;
 };
 
 const calculateContactTransform = () => {
@@ -77,6 +81,14 @@ const tick = () => {
 
   if (isContact === false) {
     instance.position.copy(waypoints.position);
+    if (!reducedMotion.matches) {
+      const entry = intro.cameraOffset.value * sceneWeights.hero;
+      instance.position.x += entry * 0.8;
+      instance.position.z += entry * 1.6;
+      // Arc sideways between the room and About, meeting both authored poses exactly.
+      const progress = sceneWeightsInOut.about.in;
+      instance.position.x += 4 * progress * (1 - progress) * (sizes.isLandscape ? 0.7 : 0.3);
+    }
 
     if (sizes.matchMedia("md")) {
       instance.position.y -= sceneWeightsInOut.about.out * 2.75;
