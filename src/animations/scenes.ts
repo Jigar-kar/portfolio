@@ -1,5 +1,7 @@
 import gsap from "gsap";
 
+export const introCameraOffset = { value: 0 };
+
 export const sceneWeights = {
   hero: 1,
   about: 0,

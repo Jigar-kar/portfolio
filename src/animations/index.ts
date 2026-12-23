@@ -21,6 +21,7 @@ const init = () => {
 
 const destroy = () => {
   if (!isInitialized) return;
+  intro.destroy();
   scenes.destroy();
   waypoints.destroy();
   isInitialized = false;
